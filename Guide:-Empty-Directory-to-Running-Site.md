@@ -84,22 +84,39 @@ Then have AcmePHP grab and install your SSL cert. If any of the configuration wa
 
 ```shell
 # automatic method
-atlantis acmephp-run --sudo
-atlantis webserver-rehash --sudo
+atlantis acmephp-run --sudo --rehash
 
 # manual method
 sudo /opt/ssl/acmephp.phar run /path/to/project/conf/env/dev/acmephp.yml
 sudo apachectl graceful
 ```
 
-Once AcmePHP has finished successfully refer back to the previous section about setting up the web server. There is an `HTTP` macro in the config file, change the line related to your domains to use `HTTPS` instead to enable both `http://` and `https://` service.
+Once AcmePHP has finished successfully refer back to the previous section about setting up the web server. There is an `HTTP` macro in the config file, change the line related to your domains to use `HTTPS` instead to enable both `http://` and `https://` service. You likely need to rehash the web server after changing that macro.
+
+```shell
+atlantis webserver-rehash --sudo
+```
 
 If you would like to force requests to redirect over HTTPS refer back to the previous section mentioning the `.htaccess` file - uncomment the lines relating to forcing HTTPS:
 
-```apacheconf
+```htaccess
 RewriteCond %{HTTPS} !=on
 RewriteCond %{REQUEST_URI} !^/\.well-known
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 ```
 
 This will cause the server to redirect all `http://` requests to `https://` unless the request was for the `.well-known` directory, which is a small trick to make automatic SSL renewals work later.
+
+---
+---
+---
+
+# 4) Setup Automatic SSL Renewal
+
+Add the `acmephp-run` command to your `crontab` which you can edit with `crontab -e`.
+
+```cron
+20 4 * * * 1 sudo /path/to/project/vendor/bin/atlantis acmephp-run --rehash
+```
+
+Every Monday morning at 4:20am it will check if the SSL cert is up for renewal and deal with it.
