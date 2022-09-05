@@ -14,7 +14,9 @@ It is mentioned and referenced that the project is running on Apache. Support fo
 
 # 1) Bootstrapping The Project
 
-> **NOTE**: While project is in testing phase you will need `min-stability: 'dev'` in your `composer.json` before any of this will work.
+> **NOTE**:
+> * While project is in testing phase you will need `minimum-stability: "dev"` in your `composer.json` before any of this will work.
+> * `{ "minimum-stability": "dev" }`
 
 Add `netherphp/atlantis` as a, technically the only, project requirement.
 
@@ -35,6 +37,14 @@ composer dump-autoload
 ```
 
 At this stage the project directory is ready to serve over HTTP. You may add your own routes to the `Routes` namespace autoloaded from the `routes` directory. Local project classes can be created and autoloaded with the provided `Local` namespace already configured to autoload from the `core/Local` directory.
+
+Want to quick test? Spin up the PHP dev server and hit it in your browser.
+
+```shell
+php -S localhost:80 -t www
+```
+
+![image](https://user-images.githubusercontent.com/881944/188519680-6b884d57-71d0-4df9-b3f3-a69d9c493f2c.png)
 
 ---
 ---
@@ -127,3 +137,15 @@ Add the `acmephp-run` command to your `crontab` which you can edit with `crontab
 ```
 
 Every Monday morning at 4:20am it will check if the SSL cert is up for renewal and deal with it.
+
+---
+---
+---
+
+# 5) Environment Config
+
+The environment is currently selected via the `env.lock` file in the Project Root. If no lock file is specified the default is `dev`. To make a production environment, copy your `conf/env/dev` folder to `conf/env/prod`, change what needs to be changed, and set the `env.lock` file to the name of the environment. The only thing that matter is you have a `conf/env` directory matching your `env.lock` file.
+
+```shell
+echo "prod" > env.lock
+```
