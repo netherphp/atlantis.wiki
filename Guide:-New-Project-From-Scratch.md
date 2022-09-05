@@ -54,11 +54,11 @@ php -S localhost:80 -t www
 
 This project currently contains tools to make setting up Apache web servers easier. If you are not using Apache you will need to use some brainthink to translate what this section does to be applicable to you. Presently there are two example config files included.
 
-## `conf/env/dev/apache24.conf`
+### `conf/env/dev/apache24.conf`
 
 This config file sets up the Apache VHost and provides an `HTTP` and `HTTPS` macro. First time boot you will likely use the `HTTP` macro until you can acquire your SSL cert, after which swap to the `HTTPS` macro.
 
-## `www/.htaccess`
+### `www/.htaccess`
 
 This config file sets up the Apache mod_rewrite settings to direct requests to the application router `www/index.php`. It also includes a section for forcing HTTPS which can be uncommented AFTER you acquire your SSL cert.
 
