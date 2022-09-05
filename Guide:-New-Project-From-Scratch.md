@@ -52,7 +52,7 @@ php -S localhost:80 -t www
 
 # 2) Configure Web Server
 
-This project currently contains tools to make setting up Apache web servers easier. If you are not using Apache you will need to use some brainthink to translate what this section does to be applicable to you. Presently there are to example config files included.
+This project currently contains tools to make setting up Apache web servers easier. If you are not using Apache you will need to use some brainthink to translate what this section does to be applicable to you. Presently there are two example config files included.
 
 ## `conf/env/dev/apache24.conf`
 
