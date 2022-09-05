@@ -4,7 +4,7 @@ This guide will walk through the process of starting with an empty directory and
 > * Composer for PHP is installed system wide.
 > * User is setup to be able to use `sudo`.
 > * Server is Apache 2.4.
-> * AcmePHP is setup in `/opt/ssl`.
+> * AcmePHP is setup in `/opt/ssl` (there are instructions below).
 
 It is mentioned and referenced that the project is running on Apache. Support for other servers will be added over time to the nice easy command wrappers. That is just what we use here for now.
 
@@ -71,6 +71,13 @@ At this stage you should be able to serve your project as configured over HTTP.
 ---
 
 # 3) Setting up SSL
+
+If this is your first time setting up AcmePHP installation is simple.
+
+* https://github.com/acmephp/acmephp/releases/tag/2.0.0
+* Download `acmephp.phar` and put it in `/opt/ssl`
+* Download `acmephp.phar.pubkey` and put it in `/opt/ssl`
+* Done.
 
 First fill in all the `AcmePHP` values in your `conf/config.php` file to be valid.
 
