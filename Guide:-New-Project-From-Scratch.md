@@ -14,8 +14,9 @@ Setup:
 * `composer require netherphp/atlantis`
 * `atlantis init -y`
 * `composer dumpautoload`
+* it now is "working": `php -S localhost -t www`
 
-Config + SSL:
+More Config + SSL:
 * edit conf/config.php
 * edit conf/env/dev/apache24.conf, but keep using the `HTTP` macro for now.
 * `atlantis webserver-link --sudo`
