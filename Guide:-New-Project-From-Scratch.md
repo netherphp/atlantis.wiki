@@ -14,7 +14,7 @@ Setup:
 * `composer require netherphp/atlantis`
 * `atlantis init -y`
 * `composer dumpautoload`
-* it now is "working": `php -S localhost -t www`
+* it now is "working": `php -S localhost:8080 -t www`
 
 More Config + SSL:
 * edit conf/config.php
