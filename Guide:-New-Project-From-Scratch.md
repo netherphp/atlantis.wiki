@@ -8,15 +8,17 @@ This guide will walk through the process of starting with an empty directory and
 
 It is mentioned and referenced that the project is running on Apache. Support for other servers will be added over time to the nice easy command wrappers. That is just what we use here for now.
 
-Unapologetic Summary:
+## Unapologetic Summary:
 
-Setup:
+**Setup:**
 * `composer require netherphp/atlantis`
 * `atlantis init -y`
 * `composer dumpautoload`
-* it now is "working": `php -S localhost:8080 -t www`
+* it now is "working":
+  * `php -S localhost:8080 -t www`
+  * `http://localhost:8080`
 
-More Config + SSL:
+**Apache Config + SSL:**
 * edit conf/config.php
 * edit conf/env/dev/apache24.conf, but keep using the `HTTP` macro for now.
 * `atlantis webserver-link --sudo`
