@@ -8,6 +8,24 @@ This guide will walk through the process of starting with an empty directory and
 
 It is mentioned and referenced that the project is running on Apache. Support for other servers will be added over time to the nice easy command wrappers. That is just what we use here for now.
 
+Unapologetic Summary:
+
+Setup:
+* `composer require netherphp/atlantis`
+* `atlantis init -y`
+* `composer dumpautoload`
+
+Config + SSL:
+* edit conf/config.php
+* edit conf/env/dev/apache24.conf, but keep using the `HTTP` macro for now.
+* `atlantis webserver-link --sudo`
+* `atlantis webserver-rehash --sudo`
+* `atlantis acmephp-config`
+* `atlantis acmephp-run --sudo --rehash`
+* edit conf/env/dev/apache24.conf to use the `HTTPS` macro now instead.
+* `atlantis webserver-rehash --sudo`
+
+
 ---
 ---
 ---
@@ -133,7 +151,7 @@ This will cause the server to redirect all `http://` requests to `https://` unle
 Add the `acmephp-run` command to your `crontab` which you can edit with `crontab -e`.
 
 ```cron
-20 4 * * * 1 sudo /path/to/project/vendor/bin/atlantis acmephp-run --rehash
+20 4 * * 1 sudo /path/to/project/vendor/bin/atlantis acmephp-run --rehash
 ```
 
 Every Monday morning at 4:20am it will check if the SSL cert is up for renewal and deal with it.
