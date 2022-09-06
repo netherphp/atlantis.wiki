@@ -26,7 +26,7 @@ It is mentioned and referenced that the project is running on Apache. Support fo
 * Apache should now be serving the project over HTTP.
 
 * `atlantis acmephp-config`
-* `atlantis acmephp-run --sudo --rehash`
+* `atlantis acmephp-run --sudo`
 * edit conf/env/dev/apache24.conf to use the `HTTPS` macro now instead.
 * `atlantis webserver-rehash --sudo`
 * Apache should now be serving the project over HTTP and HTTPS.
